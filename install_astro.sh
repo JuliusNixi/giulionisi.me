@@ -1,1 +1,1 @@
-npm install -g astro
+npm install astro
