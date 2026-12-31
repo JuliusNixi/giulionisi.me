@@ -1,0 +1,12 @@
+---
+import { translationsFunction } from '../../../i18n/general-ui';
+const { lang } = Astro.props;
+const meme = translationsFunction('nav.meme', lang);
+const quote = translationsFunction('nav.quote', lang);
+const music = translationsFunction('nav.music', lang);
+const knowledge = translationsFunction('nav.knowledge', lang);
+---
+<li class="navbar-element"><a href={`/${lang}/Meme/`}>{meme}</a></li>
+<li class="navbar-element"><a href={`/${lang}/Quote/`}>{quote}</a></li>
+<li class="navbar-element"><a href={`/${lang}/Music/`}>{music}</a></li>
+<li class="navbar-element"><a href={`/${lang}/Knowledge/`}>{knowledge}</a></li>

@@ -1,0 +1,24 @@
+---
+// Needed for the transitions.
+import { ClientRouter } from "astro:transitions";
+import themeScript from '../../scripts/global/theme.js?raw';
+import faviconLight from '../../../public/favicon-light.png';
+import faviconDark from '../../../public/favicon-dark.png';
+
+import { translationsFunction, defaultLang } from '../../i18n/general-ui';
+// Lang is extracted from the URL, if not provided, it defaults to the defaultLang.
+const { lang = defaultLang } = Astro.params;
+const metadescription = translationsFunction('meta.description', lang);
+---
+
+<meta charset="utf-8" />
+<meta name="description" content={metadescription} />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="generator" content={Astro.generator} />
+<link id="favicon" rel="icon" type="image/png"
+      data-for-light={faviconDark.src} data-for-dark={faviconLight.src} />
+<!-- Apply the preference before the first paint, even if the stylesheets are slow. -->
+<script is:inline set:html={themeScript}></script>
+<!-- Font Awesome Icons. -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<ClientRouter />

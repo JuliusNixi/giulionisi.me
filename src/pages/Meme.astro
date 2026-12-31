@@ -1,35 +1,69 @@
 ---
-import Layout from "../layouts/Layout.astro"
-let meme = import.meta.glob('/src/images/meme/*', {eager: true});
-let memefiles = Object.keys(meme).map((element) => element.split("/").slice(-1)[0]).join(", ")
+import { defaultLang, translationsFunction } from '../i18n/general-ui';
+import Layout from "../layouts/Layout.astro";
+
+const { lang = defaultLang } = Astro.params;
+const title = translationsFunction('titles.meme', lang);
 ---
 
-<Layout title="Meme">
-
-  <div class="w-auto h-auto overflow-hidden px-6 lg:w-2/4">
-
-    <article class="prose pb-6">
-        <h2 class="text-center">Meme 🤣</h2>
-        <hr>
-        <p>This page shows some meme that i love. Some could be too much nerdy to be understood by everyone... 🤓</p>
+<Layout title={title}>
+  <div class="w-full max-w-prose grow pb-6 pt-7 lg:pt-5">
+    <article class="prose mb-6">
+      <h2 class="text-center">{title} 🤣</h2>
+      <hr class="mb-12" />
+      <p>{translationsFunction('meme.intro', lang)}</p>
     </article>
 
-    <img id="meme" class="w-full h-full object-cover max-w-full max-h-full rounded-lg shadow-lg" />
-    <br>
-    <p class="" id="author"></p>
-    <br>
-    <p id="description"></p>
-    <br>
+    <figure class="meme-frame flex flex-col items-center justify-center">
+      <a id="meme-original" class="flex max-w-full items-center justify-center"
+         target="_blank" rel="noopener noreferrer" title={translationsFunction('meme.open', lang)}>
+        <img id="meme" alt="" class="h-auto w-auto rounded-lg object-contain shadow-lg" />
+      </a>
+      <figcaption class="shrink-0 text-center" aria-live="polite">
+        <p id="author"></p>
+        <p id="description"></p>
+      </figcaption>
+    </figure>
 
-    <script defer src="/src/scripts/meme.js" id="memescript" data-files={memefiles}></script>
-
-    <div class="flex flex-row justify-center"> 
-         <button class="btn btn-outline btn-primary" onclick="changeMeme()">Change Meme</button>
+    <div class="mt-6 flex justify-center">
+      <button id="change-meme" type="button" class="btn btn-outline btn-primary bg-transparent shadow-none">
+        {translationsFunction('meme.change', lang)}
+      </button>
     </div>
 
-    <br>
-
+    {lang === 'it' && (
+      <details id="meme-translation" hidden class="mt-3">
+        <summary class="mx-auto w-fit cursor-pointer text-sm underline-offset-4 hover:underline">
+          Testo del meme in italiano
+        </summary>
+        <p class="mt-3 select-text whitespace-pre-line rounded-box bg-base-200 p-4"></p>
+      </details>
+    )}
   </div>
 
+  <script src="../scripts/meme.js"></script>
 </Layout>
 
+<style>
+  /* L'immagine e la didascalia condividono uno spazio stabile tra un clic e l'altro. */
+  .meme-frame {
+    --image-limit: 28rem;
+    --image-height: min(100vw - 3rem, clamp(20rem, 70svh, var(--image-limit)));
+    min-height: calc(var(--image-height) + 4rem);
+  }
+
+  .meme-frame img {
+    max-width: min(100%, var(--image-limit) * var(--width-factor, 1));
+    max-height: var(--image-height);
+  }
+
+  figcaption:has(p:not(:empty)) {
+    margin-top: 1rem;
+  }
+
+  @screen sm {
+    .meme-frame {
+      min-height: calc(var(--image-height) + 2.5rem);
+    }
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+import { translationsFunction } from '../../../i18n/general-ui';
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const home = translationsFunction('nav.home', lang);
+const about = translationsFunction('nav.about', lang);
+const cv = translationsFunction('nav.cv', lang);
+const blog = translationsFunction('nav.blog', lang);
+const projects = translationsFunction('nav.projects', lang);
+---
+
+<!-- The last navbar elements are separated in different components. -->
+<li class="navbar-element"><a href={"/" + lang}>{home}</a></li>
+<li class="navbar-element"><a href={"/" + lang + "/About"}>{about}</a></li>
+<li class="navbar-element"><a href={"/" + lang + "/CV"}>{cv}</a></li>
+<li class="navbar-element"><a href={"/" + lang + "/Blog"}>{blog}</a></li>
+<li class="navbar-element"><a href={"/" + lang + "/Projects"}>{projects}</a></li>
+

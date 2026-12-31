@@ -1,0 +1,37 @@
+---
+import profilePicture from '../../images/profile.png';
+import { Image } from 'astro:assets';
+
+import '../../styles/homepage.css'
+
+import { translationsFunction, defaultLang } from '../../i18n/general-ui';
+// Lang is extracted from the URL, if not provided, it defaults to the defaultLang.
+const { lang = defaultLang } = Astro.params;
+const hello = translationsFunction('homepage.hello', lang);
+const photoalt = translationsFunction('homepage.photoalt', lang);
+---
+
+<div class="flex flex-col justify-center items-center space-y-4">
+    
+    <div class="avatar">
+        <div class="w-28 rounded-full ring ring-base-content ring-offset-base-100">
+            <div class="relative z-10">
+                <Image src={profilePicture} alt={photoalt} loading='eager'/>
+            </div>
+        </div>
+        <!-- Blur effect. -->
+        <div class="absolute inset-0 rounded-full bg-gray-700 dark:bg-base-content blur-2xl opacity-100 animate-pulse"></div>
+    </div>
+
+    <article class="prose text-center">
+        <h1 id="title">
+            {hello} <span class="title-gradient">Giulio</span>
+            <span class="inline-block" id="emoji">👋</span>
+        </h1>
+    </article>
+
+</div>
+
+<script src="../../scripts/homepage.js"></script>
+
+

@@ -1,25 +1,29 @@
 ---
+import { defaultLang, translationsFunction } from '../i18n/general-ui';
 import Layout from "../layouts/Layout.astro";
+
+const { lang = defaultLang } = Astro.params;
+const title = translationsFunction('titles.quote', lang);
 ---
 
-<Layout title="Quote">
-    <article class="prose">
-        <h2 class="text-center">Quote 🖊️</h2>
-        <hr>
-        <p>This page has some inspirational quotes that I love...</p>
-            <blockquote>
-                <p id="quote"></p>
-                <footer id="author"></footer>
-            </blockquote>
+<Layout title={title}>
+  <div class="w-full max-w-prose grow pb-6 pt-7 lg:pt-5">
+    <article class="prose mb-6">
+      <h2 class="text-center">{title} 🖊️</h2>
+      <hr class="mb-12" />
+      <p>{translationsFunction('quote.intro', lang)}</p>
+      <blockquote aria-live="polite" aria-atomic="true">
+        <p id="quote" class="whitespace-pre-line"></p>
+        <footer id="author"></footer>
+      </blockquote>
     </article>
 
-    <br>
+    <div class="flex justify-center">
+      <button id="change-quote" type="button" class="btn btn-outline btn-primary bg-transparent shadow-none">
+        {translationsFunction('quote.change', lang)}
+      </button>
+    </div>
+  </div>
 
-    <script defer src="/src/scripts/quote.js"></script>
-    
-    <div class="flex flex-row justify-center"> 
-        <button class="btn btn-outline btn-primary" onclick="changeQuote()">Change Quote</button>
-   </div>
-
+  <script src="../scripts/quote.js"></script>
 </Layout>
-

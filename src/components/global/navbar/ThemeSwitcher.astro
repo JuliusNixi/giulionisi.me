@@ -1,0 +1,129 @@
+---
+import { translationsFunction } from '../../../i18n/general-ui';
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const title = translationsFunction('nav.theme', lang);
+const options = [
+  { mode: 'light', path: 'M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z' },
+  { mode: 'system', path: 'M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM12 17v4m-4 0h8' },
+  { mode: 'dark', path: 'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z' },
+] as const;
+---
+
+<div id="theme-switcher" role="radiogroup" aria-label={title}
+     class="relative inline-grid shrink-0 rounded-full bg-base-200 p-0.5 touch-pan-y touch-pinch-zoom">
+  {options.map(({ mode, path }) => {
+    const name = translationsFunction(`nav.theme.${mode}`, lang);
+    return (
+      <label class="relative grid place-items-center rounded-full">
+        <input id={'theme-' + mode} type="radio" name="theme" value={mode}
+               class="theme-controller absolute inset-0 h-full w-full cursor-pointer opacity-0"
+               aria-label={name} title={name} autocomplete="off" />
+        <svg class="pointer-events-none h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+          <path d={path} />
+        </svg>
+      </label>
+    );
+  })}
+</div>
+
+<style>
+  #theme-switcher {
+    --step: 2rem;
+    grid-template-columns: repeat(3, var(--step));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, currentColor 14%, transparent);
+  }
+
+  /* Keep the middle stop selected when the OS changes its color scheme. */
+  #theme-switcher::before {
+    content: "";
+    position: absolute;
+    top: calc(0.125rem + 2px);
+    left: calc(0.125rem + 2px);
+    width: calc(var(--step) - 4px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-base-content);
+    transform: translateX(var(--step));
+  }
+
+  :global(html[data-theme-mode="light"]) #theme-switcher::before {
+    transform: translateX(0);
+  }
+
+  :global(html[data-theme-mode="dark"]) #theme-switcher::before {
+    transform: translateX(calc(2 * var(--step)));
+  }
+
+  label {
+    height: var(--step);
+  }
+
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    opacity: 0.7;
+  }
+
+  label:hover svg,
+  label:has(:focus-visible) svg {
+    opacity: 1;
+  }
+
+  :global(html[data-theme-mode="light"]) [value="light"] + svg,
+  :global(html[data-theme-mode="system"]) [value="system"] + svg,
+  :global(html[data-theme-mode="dark"]) [value="dark"] + svg {
+    color: var(--color-base-100);
+    opacity: 1;
+  }
+
+  label:has(:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 1px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #theme-switcher::before {
+      transition: transform 160ms ease-out;
+    }
+  }
+
+  @media (forced-colors: active) {
+    label:has(:checked) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+
+  @media (max-width: 374px) {
+    #theme-switcher { --step: 1.75rem; }
+  }
+</style>
+
+<script>
+  const picker = document.querySelector<HTMLElement>('#theme-switcher')!;
+
+  // Allow dragging the selected knob to another stop, alongside native radio clicks.
+  picker.addEventListener('pointerdown', (event) => {
+    if (event.isPrimary && event.button === 0 &&
+        event.target instanceof HTMLInputElement && event.target.checked) {
+      picker.setPointerCapture(event.pointerId);
+    }
+  });
+
+  picker.addEventListener('pointerup', (event) => {
+    if (!picker.hasPointerCapture(event.pointerId)) return;
+    const target = document.elementFromPoint(event.clientX, event.clientY);
+    if (target instanceof HTMLInputElement && picker.contains(target)) {
+      target.focus({ preventScroll: true });
+      target.click();
+    }
+  });
+</script>

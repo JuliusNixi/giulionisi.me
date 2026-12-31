@@ -1,10 +1,11 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Homepage from './Homepage.astro';
+import { translationsFunction, defaultLang } from '../i18n/general-ui';
+// Lang is extracted from the URL, if not provided, it defaults to the defaultLang.
+const { lang = defaultLang } = Astro.params;
 ---
 
-<Layout title="Home Page">
-  <Homepage />
-</Layout>
-
+<script define:vars={{ defaultLang }}>
+  // Redirect to the version with the language.
+  window.location.href = `/${defaultLang}`;
+</script>
 

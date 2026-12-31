@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import type { Skill } from '../i18n/skills';
+
+interface Props {
+  skill: Skill;
+}
+
+const { skill } = Astro.props;
+---
+
+<li class:list={['badge relative max-w-full flex-wrap border text-center font-semibold', skill.badge]}>
+  <span class="icon flex shrink-0 items-center justify-center bg-white">
+    <Image src={skill.icon} alt="" width={96} loading="eager" class="object-contain" />
+  </span>
+  {skill.href ? (
+    <a class="link link-hover after:absolute after:inset-0" href={skill.href}
+       target="_blank" rel="noopener noreferrer" aria-describedby="cv-new-tab">
+      {skill.name}<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 13 13 3M4 3h9v9" />
+      </svg>
+    </a>
+  ) : skill.name}
+</li>
+
+<style>
+  .badge {
+    --tilt: -4deg;
+    --lift: 0.3em;
+    --scale: 1.05;
+    --edge: color-mix(in oklab, var(--badge-color, currentColor) 21%, var(--color-base-100));
+    height: auto;
+    gap: 0.4em;
+    padding: 0.3em 0.7em 0.3em 0.3em;
+    border-radius: 0.8em;
+    border-color: var(--edge);
+    background-color: color-mix(in oklab, var(--badge-color, var(--color-base-100)) 14%, var(--color-base-100));
+    box-shadow: 0 0.1em var(--edge), 0 0.25em 0.6em rgb(0 0 0 / 0.04);
+    color: var(--color-base-content);
+    font-size: calc(clamp(0.875rem, 0.75rem + 0.5cqi, 1rem) * var(--scale));
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    transform: translateY(var(--lift)) rotate(var(--tilt));
+  }
+
+  .badge:nth-child(1) { --tilt: -7deg; --scale: 1.2; }
+  .badge:nth-child(2) { --tilt: 5deg; --lift: -0.4em; --scale: 1.1; }
+  .badge:nth-child(4) { --tilt: -6deg; --lift: 0.1em; --scale: 1.12; }
+  .badge:nth-child(5) { --tilt: 6deg; --lift: -0.2em; --scale: 1.25; }
+  .badge:nth-child(6) { --tilt: 4deg; --lift: 0.4em; --scale: 1; }
+  .badge:nth-child(7) { --lift: 0em; --scale: 1; }
+  .badge:nth-child(8) { --tilt: -5deg; --lift: -0.1em; --scale: 1.22; }
+  .badge:nth-child(9) { --tilt: 6deg; --scale: 1.1; }
+  .badge:nth-child(10) { --tilt: -8deg; --lift: -0.36em; }
+
+  .icon { width: 1.75em; height: 1.75em; border-radius: 0.5em; }
+  img { width: 1.3em; height: 1.3em; }
+  svg { display: inline-block; width: 0.6em; margin-left: 0.18em; vertical-align: 0.1em; }
+
+  .badge:has(a) {
+    background-color: color-mix(in oklab, var(--badge-color, var(--color-primary)) 25%, var(--color-base-100));
+  }
+  .badge:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: 3px; }
+  a:focus-visible { outline: none; }
+
+  @container (max-width: 36rem) {
+    .badge {
+      transform: translateY(calc(var(--lift) * 0.55)) rotate(calc(var(--tilt) * 0.7));
+    }
+  }
+
+  @container (max-width: 28rem) {
+    /* Pair the longest name with CSS on narrow screens. */
+    .badge:is(:nth-child(8), :nth-child(9)) { order: 1; }
+  }
+
+  @container (max-width: 23rem) {
+    .badge:is(:nth-child(2), :nth-child(6)) { margin-right: auto; }
+    .badge:is(:nth-child(3), :nth-child(7)) { margin-left: auto; }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .badge { transition: transform 180ms ease-out; }
+    .badge:hover { transform: translateY(-0.1em) scale(1.035); }
+  }
+</style>

@@ -1,0 +1,94 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { translationsFunction, defaultLang, translations } from '../../i18n/general-ui';
+import { projects } from '../../i18n/projects';
+
+export function getStaticPaths() {
+  return Object.keys(translations).map((lang) => ({
+    params: { lang },
+  }));
+}
+
+const { lang = defaultLang } = Astro.params;
+const title = translationsFunction('titles.projects', lang);
+const originalProjects = projects.filter(project => !project.fork);
+const categories = ['all', 'professional', 'academic', 'hobby'] as const;
+---
+
+<Layout title={title}>
+  <section class="flex w-full max-w-6xl grow flex-col items-center pt-7 lg:pt-5" aria-labelledby="projects-title">
+    <header class="prose w-full text-center">
+      <h1 id="projects-title" class="mb-6 text-2xl font-bold lg:text-3xl">{title} <span aria-hidden="true">🛠️</span></h1>
+      <hr class="mt-0" />
+    </header>
+    <div id="project-filters" class="join mt-6" role="radiogroup" hidden
+         aria-label={translationsFunction('projects.filter', lang)}>
+      {categories.map(category => (
+        <label class="btn btn-neutral join-item relative">
+          <input type="radio" name="project-topic" value={category} checked={category === 'all'}
+                 class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                 autocomplete="off" aria-controls="projects-grid" />
+          {translationsFunction(`projects.filter.${category}`, lang)}
+        </label>
+      ))}
+    </div>
+
+    <div id="projects-grid" class="mt-8 grid w-full gap-5 min-[700px]:grid-cols-2 min-[1100px]:grid-cols-3">
+      {originalProjects.map(project => <ProjectCard lang={lang} project={project} />)}
+    </div>
+
+    <p id="project-status" role="status" class="text-center opacity-80"
+       data-loading={translationsFunction('projects.filter.loading', lang)}
+       data-empty={translationsFunction('projects.filter.empty', lang)}
+       data-error={translationsFunction('projects.filter.error', lang)}
+       data-count={translationsFunction('projects.filter.count', lang)}></p>
+
+    <!-- WebCards fills a fresh copy without hiding the static cards during a refresh. -->
+    <template id="projects-template">
+      <gh-repos-cards hidden data-user="JuliusNixi" data-repo="%all" data-sort="created" data-direction="desc">
+        <ProjectCard lang={lang} />
+      </gh-repos-cards>
+    </template>
+
+    <span id="project-destination" class="sr-only">{translationsFunction('projects.open', lang)}</span>
+
+    <a class="link link-hover my-8 inline-flex items-center gap-2 hover:text-primary motion-safe:transition-colors"
+       href="https://github.com/JuliusNixi?tab=repositories" target="_blank" rel="noopener noreferrer" aria-describedby="project-destination">
+      <i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+      {translationsFunction('projects.all', lang)}
+    </a>
+  </section>
+
+  <script src="../../scripts/projects.js"></script>
+</Layout>
+
+<style>
+  .join[hidden] { display: none; }
+
+  .join .btn {
+    --btn-color: #3c4858;
+    color: #fff;
+    border: 0;
+    min-width: 2.5rem;
+    box-shadow: none;
+    text-shadow: none;
+    font-weight: 500;
+    font-size: clamp(0.75rem, 3.75vw, 1rem);
+    padding-inline: clamp(0.375rem, 5vw - 0.6rem, 0.8125rem);
+  }
+
+  .join .btn:has(:checked) {
+    background: color-mix(in oklab, var(--btn-color) 75%, black);
+    box-shadow: inset 0 -3px color-mix(in oklab, var(--color-primary) 45%, white);
+  }
+
+  .btn:has(:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+  }
+
+  @media (forced-colors: active) {
+    .btn:has(:checked) { text-decoration: underline; }
+  }
+</style>

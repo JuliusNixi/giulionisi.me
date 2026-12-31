@@ -1,0 +1,22 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Homepage from './_Homepage.astro';
+
+import { translationsFunction, defaultLang } from '../../i18n/general-ui';
+// Lang is extracted from the URL, if not provided, it defaults to the defaultLang.
+const { lang = defaultLang } = Astro.params;
+const title = translationsFunction('titles.homepage', lang);
+
+import { translations } from '../../i18n/general-ui';
+export function getStaticPaths() {
+  return Object.keys(translations).map((lang) => ({
+    params: { lang },
+  }));
+}
+---
+
+<Layout title={title}>
+  <Homepage />
+</Layout>
+
+

@@ -6,10 +6,16 @@ window.kuteAnimationHomePage = null;
 async function writeAndEndWriteEffect() {
 
   // Not on homepage.
-  if (window.location.pathname !== '/') return;
+  if (window.location.pathname == '/en/' ||
+    window.location.pathname == '/en' ||
+    window.location.pathname == '/it/' ||
+    window.location.pathname == '/it') {
+    ;
+  }else{
+    return;
+  }
 
   const TypeIt = (await import('typeit')).default;
-  const KUTE = (await import('kute.js')).default;
 
   function cleanupPreviousAnimations(onlytypeone = 0) {
     if (window.typeItInstanceHomePage != null) {
@@ -18,7 +24,7 @@ async function writeAndEndWriteEffect() {
     }
     if (window.kuteAnimationHomePage != null) {
       if (onlytypeone) return;
-      window.kuteAnimationHomePage.stop();
+      window.kuteAnimationHomePage.cancel();
       window.kuteAnimationHomePage = null;
     }
   }
@@ -28,15 +34,7 @@ async function writeAndEndWriteEffect() {
     // Hand emoji rotate animation.
     const emoji = document.querySelector('#emoji');
     if (emoji) {
-      const rotateRight = KUTE.fromTo(emoji, { rotate: -20 }, { rotate: 20 }, { duration: 1000, easing: 'easingCubicInOut' });
-      const rotateLeft = KUTE.fromTo(emoji, { rotate: 20 }, { rotate: -20 }, { duration: 1000, easing: 'easingCubicInOut' });
-
-      rotateRight.chain(rotateLeft);
-      rotateLeft.chain(rotateRight);
-
-      window.kuteAnimationHomePage = rotateRight;
-
-      rotateRight.start();
+      window.kuteAnimationHomePage = emoji.animate({ transform: ["rotate(-20deg)", "rotate(20deg)"] }, { duration: 1000, iterations: Infinity, direction: "alternate", easing: "ease-in-out" });
 
       // Remove cursor.
       cleanupPreviousAnimations(1);

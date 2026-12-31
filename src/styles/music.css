@@ -1,5 +1,14 @@
-html.sr .music-video {
-    visibility: hidden;
+/* A focused player must be visible even before the scroll animation starts. */
+.music-video:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
 }
 
-
+@media (prefers-reduced-motion: reduce) {
+  .music-video {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

@@ -1,71 +1,33 @@
-var changeMeme = function (){
-    // Get a random meme.
+import { translationsFunction } from '../i18n/general-ui';
+import { captions } from '../i18n/memes';
+import { bindRandomItem } from './random-item';
 
-    // With api is better, but i'm too poor to pay for a non static-hosting and i don't want to use serverless function or external db.
-    // I want to stay as much as possible in the static world.
-    // I hope it will works fine anyway with few memes.
-
-    var memes = []
-    var memetag = document.getElementById("memescript")
-    if (memetag === null) {
-      return;
-    }
-    memetag.getAttribute("data-files").split(", ").forEach((element) => {
-      let img = `/src/images/meme/${element}`;
-      memes.push(img);
-    });
-    var meme = memes[Math.floor(Math.random() * memes.length)];
-    document.getElementById("meme").src = meme;
-
-    // Set author.
-    var author = "";
-    if (meme.includes("xkcd")) {
-      author = "XKCD";
-    }
-    if (author !== "") { 
-      author = "By: " + author;
-    }
-    document.getElementById("author").innerText = author;
-
-    // Set alt attribute and description.
-    var altattribute = "Meme";
-    var description = "";
-    if (meme.includes("overeng")) {
-      altattribute = "Overengineering Meme";
-      description = "Me writing a simple hello world program that automatic translate itself based on the user's location in the new programming language i want to learn.";
-    }else if (meme.includes("engsylo")) {
-      altattribute = "Engineering Stock Market Sylogism Meme";
-    }else if (meme.includes("unixdating")) {
-      altattribute = "Unix Dating Meme";
-    }else if (meme.includes("smilinggolden")) {
-      altattribute = "Smiling Golden Retriever Meme";
-    }else if (meme.includes("slothlazy")) {
-      altattribute = "Lazy Sloth Meme";
-      description = "Me when I'm trying to write a new post for this website.";
-    }else if (meme.includes("lotofpcwork")) {
-      altattribute = "A Lot Of Work For The PC To See A Cat Meme";
-    }else if (meme.includes("huskyconfused")) {
-      altattribute = "A Confused Husky Working On PC Meme";
-      description = "Me when I'm trying to make working the code of this fantastic website.";
-    }else if (meme.includes("goldendisaster")) {
-      altattribute = "Golden Retriever Disaster Meme";
-    }else if (meme.includes("christmasdog")) {
-      altattribute = "A Christmas Dog And Christmas Tree Meme";
-    }else if (meme.includes("xkcdtsp")){
-      altattribute = "TSP Meme";
-    }else if (meme.includes("tspopt")){
-      altattribute = "TSP Optimization Meme";
-    }
-    document.getElementById("meme").setAttribute("alt", altattribute)
-    document.getElementById("description").innerText = description;
-
-  }
-
-// First load.
-changeMeme();
-
-// On swap.
-document.addEventListener("astro:after-swap", function() {
-    changeMeme();
+const images = import.meta.glob("../images/meme/*.{jpeg,jpg,png,webp}", {
+  eager: true,
+  import: "default",
 });
 
+const memes = Object.entries(images).map(([path, { src, width, height }]) => {
+  const name = path.split("/").pop().split(".")[0];
+  // A parità di superficie, le strisce orizzontali hanno più spazio per il testo.
+  const widthFactor = Math.sqrt(width / height);
+  return { name, src, widthFactor };
+});
+
+bindRandomItem('change-meme', memes, (meme, lang) => {
+  const image = document.getElementById('meme');
+  const caption = captions[meme.name]?.[lang];
+  image.style.setProperty('--width-factor', meme.widthFactor);
+  image.alt = caption?.alt ?? 'Meme';
+  image.src = meme.src;
+  document.getElementById('meme-original').href = meme.src;
+  document.getElementById('author').textContent = meme.name.startsWith('xkcd')
+    ? translationsFunction('meme.by', lang) : '';
+  document.getElementById('description').textContent = caption?.description ?? '';
+
+  const translation = document.getElementById('meme-translation');
+  if (translation) {
+    translation.hidden = !caption?.translation;
+    translation.querySelector('p').textContent = caption?.translation ?? '';
+  }
+});

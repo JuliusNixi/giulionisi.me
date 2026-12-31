@@ -1,0 +1,8 @@
+---
+import { translationsFunction } from '../../../i18n/general-ui';
+const { lang } = Astro.props;
+const files = translationsFunction('nav.files', lang);
+const plainTextPasswords = translationsFunction('nav.plainTextPasswords', lang);
+---
+<li class="navbar-element"><a href={`/${lang}/Files/`}>{files}</a></li>
+<li class="navbar-element"><a href="https://shm.to/I55u7R6">{plainTextPasswords}</a></li>

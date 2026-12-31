@@ -1,0 +1,278 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SkillCard from '../../components/SkillCard.astro';
+import { cv } from '../../i18n/cv';
+import { skills } from '../../i18n/skills';
+import { translations, translationsFunction, defaultLang } from '../../i18n/general-ui';
+
+export function getStaticPaths() {
+  return Object.keys(translations).map((lang) => ({
+    params: { lang },
+  }));
+}
+
+const { lang = defaultLang } = Astro.params;
+const title = translationsFunction('titles.cv', lang);
+const content = cv[lang as keyof typeof cv];
+---
+
+<Layout title={title}>
+  <article class="cv flex w-full min-w-0 flex-col select-text">
+    <header class="prose mx-auto w-full pt-8 text-center">
+      <h1 class="mb-6 text-2xl font-bold">{title} <span aria-hidden="true">💼</span></h1>
+      <hr class="mt-0" />
+    </header>
+    <span id="cv-new-tab" class="sr-only">{content.newTab}</span>
+
+    <div class="-mx-6 px-3 pt-7 text-center">
+      <button
+        id="download-cv"
+        type="button"
+        class="btn btn-primary h-auto max-w-full flex-wrap gap-2.5 rounded-xl bg-[var(--btn-bg)] px-5 py-3 text-lg font-semibold text-white sm:px-7"
+        data-notice={content.downloadNotice}
+        onclick="window.alert(this.dataset.notice)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="shrink-0">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+        </svg>
+        {content.download}
+      </button>
+    </div>
+
+    <section id="skills" aria-labelledby="skills-title" class="-mx-6 px-6 pb-5 pt-7 max-[367px]:px-3 sm:pb-6">
+      <h2 id="skills-title">{content.skills}</h2>
+      <ul role="list" class="mx-auto flex max-w-md flex-wrap items-center justify-center min-[560px]:max-w-xl min-[864px]:max-w-[51rem]">
+        {skills.map(skill => <SkillCard skill={skill} />)}
+      </ul>
+    </section>
+
+    <section id="experiences" aria-labelledby="experiences-title" class="mx-auto w-full max-w-[54rem] pb-10 pt-6 sm:pb-12">
+      <h2 id="experiences-title">{content.experiences}</h2>
+      <ol class="timeline timeline-vertical timeline-compact">
+        <li>
+          <div class="timeline-middle size-8 font-bold sm:size-12 sm:text-lg" aria-hidden="true">1</div>
+          <div class="timeline-end pb-2">
+            <h3 class="text-xl font-semibold">
+              <a class="link link-hover" href="https://www.tagetik.com/" target="_blank"
+                 rel="noopener noreferrer" aria-describedby="cv-new-tab">CCH Tagetik</a>
+            </h3>
+            <p class="meta mt-1">{content.location}</p>
+            <p class="mt-4 leading-relaxed sm:text-justify">{content.company}</p>
+
+            {content.internships.map(({ title, period, activity }) => (
+              <div class="mt-5">
+                <h4 class="font-semibold">{title}</h4>
+                <p class="meta mt-1">{period}</p>
+                <ul class="mt-2 list-disc pl-5"><li>{activity}</li></ul>
+              </div>
+            ))}
+          </div>
+          <hr aria-hidden="true" />
+        </li>
+      </ol>
+    </section>
+
+    <section id="education" aria-labelledby="education-title" class="-mx-6 px-6 py-8">
+      <h2 id="education-title">{content.education}</h2>
+      <ol class="timeline timeline-vertical timeline-compact mx-auto max-w-[68rem]">
+        <li>
+          <div class="timeline-middle" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="m2 8 10-4 10 4-10 4L2 8Zm4 2v6c3 3 9 3 12 0v-6M2 8v7" />
+            </svg>
+          </div>
+          <div class="timeline-end card border bg-base-100">
+            <div class="card-body">
+              <div>
+                <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                  <h3 class="card-title">
+                    <a class="link link-hover" href="https://di.unipi.it/" target="_blank"
+                       rel="noopener noreferrer" aria-describedby="cv-new-tab">{content.university}</a>
+                  </h3>
+                  <span class="meta">{content.present}</span>
+                </div>
+                <p class="mt-1">{content.degree}</p>
+              </div>
+
+              <table class="table">
+                <caption>{content.courses}</caption>
+                <thead class="max-[519px]:sr-only">
+                  <tr>
+                    <th scope="col">{content.courseName}</th>
+                    <th scope="col">{content.maximum}</th>
+                    <th scope="col">{content.obtained}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {content.exams.map(({ name, max, grade }) => (
+                    <tr>
+                      <th scope="row">{name}</th>
+                      <td><span aria-hidden="true" class="mobile-label">{content.maximum}</span>{max}</td>
+                      <td><span aria-hidden="true" class="mobile-label">{content.obtained}</span>{grade}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+
+              <div>
+                <h4>{content.extracurricular}</h4>
+                <ul class="mt-1 list-disc pl-5"><li>{content.projects}</li></ul>
+              </div>
+            </div>
+          </div>
+          <hr aria-hidden="true" />
+        </li>
+        <li>
+          <hr aria-hidden="true" />
+          <div class="timeline-middle" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M6 20V8l6-5 6 5v12M6 10H2v10h20V10h-4M10 20v-6h4v6" />
+              <circle cx="12" cy="9" r="1.5" />
+            </svg>
+          </div>
+          <div class="timeline-end card border bg-base-100">
+            <div class="card-body">
+              <div>
+                <h3 class="card-title">I.T.E. Francesco Carrara</h3>
+                <p class="mt-1">{content.diploma}</p>
+                <p class="mt-1"><span class="meta">{content.finalGrade}</span> {content.score}</p>
+              </div>
+              <div>
+                <h4>{content.technicalCourses} <span class="font-normal">{content.otherSubjects}</span></h4>
+                <ul class="mt-1 list-disc pl-5">
+                  {content.subjects.slice(0, 2).map(subject => <li>{subject}</li>)}
+                </ul>
+                <details open>
+                  <summary class="link link-hover">
+                    <span class="more">{content.showMore}</span>
+                    <span class="less">{content.showLess}</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                  </summary>
+                  <ul class="list-disc pl-5">
+                    {content.subjects.slice(2).map(subject => <li>{subject}</li>)}
+                  </ul>
+                </details>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .cv {
+    --cv-link: var(--color-primary);
+    --cv-muted: color-mix(in oklab, var(--color-base-content) 75%, var(--color-base-100));
+  }
+
+  :global([data-theme="dark"]) .cv {
+    --cv-link: color-mix(in oklab, var(--color-primary) 60%, var(--color-base-content));
+  }
+
+  h2 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: clamp(1.5rem, 3vw, 1.875rem);
+    line-height: 1.25;
+    font-weight: 700;
+  }
+
+  #skills ul {
+    container-type: inline-size;
+    gap: clamp(1.125rem, 2.4vw, 1.75rem) clamp(0.875rem, 2.25vw, 1.5rem);
+    padding-block: 0.5rem;
+  }
+
+  .link { color: var(--cv-link); }
+  .link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .meta, .card h4, caption { color: var(--cv-muted); font-size: 0.9375rem; }
+  .card h4, caption { font-weight: 600; }
+
+  /* The experience starts at its marker. School markers sit midway down each card. */
+  #experiences .timeline { --gap: clamp(1rem, 6vw, 4.5rem); }
+  #experiences .timeline > li { --timeline-row-start: 0; }
+  #education .timeline { --gap: clamp(1rem, 4vw, 3.5rem); }
+  #education h2 { margin-bottom: 0.75rem; }
+
+  .timeline-middle {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-primary-content);
+  }
+
+  .timeline > li > hr { width: 2px; height: 100%; border: 0; background: var(--color-primary); }
+
+  .timeline-end {
+    min-width: 0;
+    width: calc(100% - var(--gap));
+    margin: 0 0 0 var(--gap);
+  }
+
+  #education .timeline-middle { width: 2.25rem; height: 2.25rem; }
+  #education .timeline-middle::after {
+    content: "";
+    position: absolute;
+    left: 100%;
+    width: var(--gap);
+    height: 2px;
+    background: var(--color-primary);
+  }
+
+  svg {
+    width: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  .card {
+    margin-block: 0.625rem;
+    border-color: color-mix(in oklab, var(--color-base-content) 15%, transparent);
+    border-left: 2px solid var(--color-primary);
+  }
+
+  .card-body { gap: 1rem; padding: 1.25rem 1.5rem; font-size: 1rem; }
+  .card-title { font-size: 1.25rem; }
+  caption { text-align: left; }
+  .table { font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+  .table thead { color: inherit; white-space: normal; }
+  .table :is(th, td) { padding: 0.375rem 0.75rem; }
+  .table tbody th { font-weight: 400; }
+  .mobile-label { display: none; }
+
+  /* Keep the native disclosure after the list, even when expanded. */
+  details { display: flex; flex-direction: column-reverse; align-items: flex-start; }
+  summary { display: inline-flex; gap: 0.375rem; align-items: center; min-height: 2rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { width: 1rem; }
+  details[open] svg { transform: rotate(180deg); }
+  details[open] .more, details:not([open]) .less { display: none; }
+
+  @media (max-width: 639px) {
+    #experiences .timeline, #education .timeline { --gap: 0.75rem; margin-left: -0.75rem; }
+    #education .timeline-middle { width: 1.875rem; height: 1.875rem; }
+    .timeline-middle svg { width: 1rem; }
+    .card-body { padding: 1rem; font-size: 0.9375rem; }
+    .card-title { font-size: 1.125rem; }
+    .table :is(th, td) { padding-inline: 0.25rem; }
+  }
+
+  @media (max-width: 519px) {
+    .table tbody tr {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      padding-block: 0.5rem;
+    }
+    .table tbody tr + tr { border-top: 1px solid color-mix(in oklch, var(--color-base-content) 5%, transparent); }
+    .table tbody th { grid-column: 1 / -1; font-weight: 500; }
+    .table tbody :is(th, td) { padding: 0; border: 0; }
+    .mobile-label { display: block; color: var(--cv-muted); font-size: 0.8125rem; }
+  }
+</style>

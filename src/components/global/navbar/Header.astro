@@ -1,0 +1,94 @@
+---
+import Navbar from "./Navbar.astro";
+import NavbarThingsLoved from "./NavbarThingsLoved.astro";
+import NavbarUtils from "./NavbarUtils.astro";
+import ThemeSwitcher from "./ThemeSwitcher.astro";
+
+import { translationsFunction, defaultLang } from '../../../i18n/general-ui';
+// Static Markdown posts have a language prefix but no lang parameter.
+const lang = Astro.params.lang ?? (Astro.url.pathname.startsWith('/it/') ? 'it' : defaultLang);
+const thingsILove = translationsFunction('nav.thingsILove', lang);
+const utils = translationsFunction('nav.utils', lang);
+---
+
+<div transition:persist class="navbar my-2 max-[399px]:px-0" lang={lang}>
+  
+    <div class="navbar-start">
+
+      <!-- Mobile -->
+      <div class="dropdown z-10 lg:hidden">
+        <div tabindex="0" role="button" aria-label="Menu" class="btn btn-ghost max-[399px]:w-10 max-[399px]:px-0 max-[359px]:w-8">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h8m-8 6h16" />
+          </svg>
+        </div>
+        <ul
+          tabindex="0"
+          class="menu menu-md bg-base-100 rounded-box dropdown-content z-20 text-base">
+          <Navbar lang={lang} />
+          <li>
+            <details>
+            <summary class="close-dropdown grid list-none whitespace-nowrap">{thingsILove}</summary>
+            <ul class="rounded-t-none">
+              <NavbarThingsLoved lang={lang} />
+            </ul>
+          </details>
+          </li>
+          <li>
+            <details>
+              <summary class="close-dropdown grid list-none whitespace-nowrap">{utils}</summary>
+              <ul class="rounded-t-none">
+                <NavbarUtils lang={lang} />
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </div>
+
+      <img onclick="astroNavigate('/' + window.LANG)" class="w-10 h-10 max-[359px]:size-8" id="header-logo" />
+
+      <p onclick="astroNavigate('/' + window.LANG)" class="mx-2 text-nowrap text-lg italic font-bold max-[359px]:mx-1 max-[359px]:text-base">Giulio Nisi</p>
+      
+    </div>
+
+    <!-- Desktop -->
+    <div class="navbar-center hidden lg:flex z-10">
+      <ul class="menu menu-horizontal text-base bg-base-100">
+        <Navbar lang={lang} />
+        <li>
+          <details>
+            <summary class="close-dropdown grid list-none whitespace-nowrap">{thingsILove}</summary>
+            <ul class="rounded-t-none">
+              <NavbarThingsLoved lang={lang} />
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary class="close-dropdown grid list-none whitespace-nowrap">{utils}</summary>
+            <ul class="rounded-t-none">
+              <NavbarUtils lang={lang} />
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </div>
+
+    <div class="navbar-end gap-2 max-[359px]:gap-1">
+      <ThemeSwitcher lang={lang} />
+      <button type="button" id="lang-switcher" class="cursor-pointer text-2xl">
+        <span data-lang="en" hidden={lang === 'en'} role="img" aria-label="Passa all'inglese">🇺🇸</span>
+        <span data-lang="it" hidden={lang === 'it'} role="img" aria-label="Switch to Italian">🇮🇹</span>
+      </button>
+    </div>
+
+  </div>

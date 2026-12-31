@@ -1,13 +1,44 @@
 ---
-const {videoid} = Astro.props
+import { defaultLang, translationsFunction } from '../i18n/general-ui';
+import '../styles/music.css';
+
+interface Props {
+  musictitle: string;
+  videoid: string;
+}
+
+const { musictitle, videoid } = Astro.props;
+const { lang = defaultLang } = Astro.params;
+const open = translationsFunction('music.open', lang);
+const embedUrl = `https://www.youtube-nocookie.com/embed/${videoid}`;
+const player = {
+  class: 'h-full w-full border-0',
+  title: musictitle,
+  loading: 'lazy',
+  referrerpolicy: 'strict-origin-when-cross-origin',
+  allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',
+  allowfullscreen: true,
+} as const;
 ---
-<div class="music-video w-4/6 h-64 justify-center pb-6 hidden">
-    <iframe
-      id={videoid}
-      class="rounded-lg shadow-lg w-full h-full"
-      allow="picture-in-picture"
-      allowfullscreen
-    ></iframe>
-</div>
 
+<figure class="music-video w-full">
+  <figcaption class="mb-3">
+    <h2 class="text-center text-lg font-semibold sm:text-xl">
+      <a class="link link-hover inline-flex items-center gap-2 rounded-sm underline-offset-4"
+         href={`https://www.youtube.com/watch?v=${videoid}`} target="_blank"
+         rel="noopener noreferrer" title={open} aria-label={`${musictitle}. ${open}`}>
+        {musictitle}
+        <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 4h6v6m0-6L10 14M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5" />
+        </svg>
+      </a>
+    </h2>
+  </figcaption>
+  <div class="aspect-video min-h-[200px] w-full overflow-hidden rounded-box bg-neutral shadow-lg">
+    <iframe {...player} data-src={embedUrl} hidden></iframe>
+    <noscript><iframe {...player} src={embedUrl}></iframe></noscript>
+  </div>
+</figure>
 
+<script src="../scripts/music.js"></script>

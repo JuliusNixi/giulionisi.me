@@ -1,29 +1,21 @@
 import { defineConfig } from 'astro/config';
 
-import tailwind from "@astrojs/tailwind";
+import tailwind from "tailwindcss";
+import autoprefixer from "autoprefixer";
+import { unified } from "@astrojs/markdown-remark";
 // LaTeX and Math.
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex'
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [tailwind()],
+  vite: { css: { postcss: { plugins: [tailwind(), autoprefixer()] } } },
 
-  markdown: {
-    remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex],
-  },
+  markdown: { processor: unified({ remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex] }) },
 
-  i18n: {
-    defaultLocale: "en",
-    locales: ["it", "en"],
-    // Prefix also needed for en default lang.
-    prefixDefault: true,
-    redirectToDefaultLocale: true,
-  },
 
     redirects: {
-      '/blog/index.astro': '/blog/Blog',
+      '/blog/index.astro': '/en/Blog/',
     },
     prefetch: {
       prefetchAll: true,

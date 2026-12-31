@@ -1,15 +1,18 @@
 ---
+import { defaultLang, translationsFunction } from '../i18n/general-ui';
 import Layout from "../layouts/Layout.astro";
 
+const { lang = defaultLang } = Astro.params;
+const title = translationsFunction('titles.knowledge', lang);
 ---
-<Layout title="Knowledge">
+<Layout title={title}>
     <article class="prose">
-        <h2 class="text-center">Knowledge 🧠</h2>
+        <h2 class="text-center">{title} 🧠</h2>
         <hr>
-        <p>This page has some blog posts/video that i found interesting and i hope could be the same for someone else... Some are avaible only in italian.</p>
+        <p>{translationsFunction('knowledge.intro', lang)}</p>
         <ul class="text-xl text-center">
             <li class="my-4">
-                <a href="https://shm.to/N5BPUN9">🇮🇹 Intelligenza = Infelicità? Mensa Italia</a>
+                <a href="https://shm.to/N5BPUN9" lang="it">🇮🇹 Intelligenza = Infelicità? Mensa Italia</a>
             </li>
         </ul>
     </article>

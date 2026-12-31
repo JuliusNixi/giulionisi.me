@@ -1,0 +1,23 @@
+---
+import { translations } from '../../i18n/general-ui';
+import Meme from '../Meme.astro';
+import Quote from '../Quote.astro';
+import Music from '../Music.astro';
+import Knowledge from '../Knowledge.astro';
+import Files from '../Files.astro';
+
+// Keep the original unprefixed pages available for existing links.
+export function getStaticPaths() {
+  const pages = { Meme, Quote, Music, Knowledge, Files };
+  return Object.keys(translations).flatMap(lang =>
+    Object.entries(pages).map(([section, Page]) => ({
+      params: { lang, section },
+      props: { Page },
+    }))
+  );
+}
+
+const { Page } = Astro.props;
+---
+
+<Page />

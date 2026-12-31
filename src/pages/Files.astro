@@ -1,17 +1,27 @@
 ---
+import { defaultLang, translationsFunction } from '../i18n/general-ui';
 import Layout from "../layouts/Layout.astro";
-let files = import.meta.glob('/src/files/*', {eager: true});
-let filesnames = Object.keys(files).map((element) => element.split("/").slice(-1)[0])
+
+const files = import.meta.glob<string>('../files/*', {
+    eager: true,
+    import: 'default',
+    query: '?url&no-inline',
+});
+
+const { lang = defaultLang } = Astro.params;
+const title = translationsFunction('titles.files', lang);
 ---
-<Layout title="Files">
+<Layout title={title}>
     <article class="prose">
-        <h2 class="text-center">Files 💽</h2>
+        <h2 class="text-center">{title} 💽</h2>
         <hr>
-        <p>This page has some stuff that i used to share...</p>
+        <p>{translationsFunction('files.intro', lang)}</p>
         <ul class="text-xl text-center">
-            {filesnames.map((file) => (
+            {Object.entries(files).map(([path, url]) => (
                 <li class="my-4">
-                    <a href={"/src/files/" + file}>{file}</a>
+                    <a href={url}>
+                        <span class="sr-only">{translationsFunction('files.open', lang)} </span>{path.split('/').pop()}
+                    </a>
                 </li>
             ))}
         </ul>
