@@ -34,7 +34,7 @@ const categories = ['all', 'professional', 'academic', 'hobby'] as const;
       ))}
     </div>
 
-    <div id="projects-grid" class="mt-8 grid w-full gap-5 min-[700px]:grid-cols-2 min-[1100px]:grid-cols-3">
+    <div id="projects-grid" class="mt-8 grid w-full gap-5 grid-cols-[repeat(auto-fill,minmax(min(100%,19rem),1fr))]">
       {originalProjects.map(project => <ProjectCard lang={lang} project={project} />)}
     </div>
 
@@ -74,8 +74,23 @@ const categories = ['all', 'professional', 'academic', 'hobby'] as const;
     box-shadow: none;
     text-shadow: none;
     font-weight: 500;
-    font-size: clamp(0.75rem, 3.75vw, 1rem);
+    font-size: clamp(0.75rem, 5.625vw, 1rem);
     padding-inline: clamp(0.375rem, 5vw - 0.6rem, 0.8125rem);
+  }
+
+  @media (width < 40rem) {
+    .join {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      width: 100%;
+      border-radius: var(--radius-field);
+      overflow: hidden;
+    }
+
+    .join .btn {
+      border-radius: 0;
+      padding-inline: 0.125rem;
+    }
   }
 
   .join .btn:has(:checked) {

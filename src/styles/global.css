@@ -1,3 +1,15 @@
+html {
+    font-size: 150%;
+}
+
+main {
+    overflow-wrap: anywhere;
+}
+
+main h1 {
+    text-wrap: balance;
+}
+
 .no-select {
     -webkit-user-select: none; /* Safari */
     -moz-user-select: none; /* Firefox */

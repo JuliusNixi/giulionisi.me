@@ -1,21 +1,18 @@
+/* Riserva agli anni solo lo spazio necessario anche sugli schermi stretti. */
+main:has(.about-text) .timeline {
+    --timeline-col-start: max-content;
+    font-variant-numeric: tabular-nums;
+}
+
+main:has(.about-text) .timeline-start {
+    margin-left: 0;
+}
+
 @screen lg {
     /* Centra la cronologia e il testo come un unico blocco. */
     main > div:has(.about-text) {
         @apply grid w-3/4 max-w-7xl px-0;
+        min-width: min(100%, 45rem);
         grid-template-columns: minmax(max-content, 1fr) minmax(0, 3fr);
-    }
-
-    /* Riserva alla prima colonna solo lo spazio occupato dagli anni. */
-    main:has(.about-text) .timeline {
-        --timeline-col-start: max-content;
-        font-variant-numeric: tabular-nums;
-    }
-
-    main:has(.about-text) .timeline-start {
-        margin-left: 0;
-    }
-
-    .about-text {
-        overflow-wrap: anywhere;
     }
 }

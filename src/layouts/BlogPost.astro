@@ -25,8 +25,8 @@ export function getStaticPaths() {
 ---
 
 <Layout title={blogtitle + ' - ' + frontmatter.title}>
-    <article class="prose py-8">
-        <h1>{frontmatter.title}</h1>
+    <article class="prose w-full hyphens-auto py-8">
+        <h1 class="hyphens-manual max-sm:tracking-tight">{frontmatter.title}</h1>
         <h4>{publishedon}: {frontmatter.date}</h4>
       <slot />
     </article>

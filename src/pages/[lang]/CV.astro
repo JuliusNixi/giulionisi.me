@@ -24,11 +24,11 @@ const content = cv[lang as keyof typeof cv];
     </header>
     <span id="cv-new-tab" class="sr-only">{content.newTab}</span>
 
-    <div class="-mx-6 px-3 pt-7 text-center">
+    <div class="pt-7 text-center">
       <button
         id="download-cv"
         type="button"
-        class="btn btn-primary h-auto max-w-full flex-wrap gap-2.5 rounded-xl bg-[var(--btn-bg)] px-5 py-3 text-lg font-semibold text-white sm:px-7"
+        class="btn btn-primary h-auto max-w-full flex-wrap gap-2.5 rounded-xl bg-[var(--btn-bg)] px-3 py-3 text-lg font-semibold text-white sm:px-7"
         data-notice={content.downloadNotice}
         onclick="window.alert(this.dataset.notice)"
       >
@@ -39,9 +39,9 @@ const content = cv[lang as keyof typeof cv];
       </button>
     </div>
 
-    <section id="skills" aria-labelledby="skills-title" class="-mx-6 px-6 pb-5 pt-7 max-[367px]:px-3 sm:pb-6">
+    <section id="skills" aria-labelledby="skills-title" class="pb-5 pt-7 sm:pb-6">
       <h2 id="skills-title">{content.skills}</h2>
-      <ul role="list" class="mx-auto flex max-w-md flex-wrap items-center justify-center min-[560px]:max-w-xl min-[864px]:max-w-[51rem]">
+      <ul role="list" class="mx-auto flex max-w-[26rem] flex-wrap items-center justify-center min-[840px]:max-w-xl min-[1296px]:max-w-[51rem]">
         {skills.map(skill => <SkillCard skill={skill} />)}
       </ul>
     </section>
@@ -72,7 +72,7 @@ const content = cv[lang as keyof typeof cv];
       </ol>
     </section>
 
-    <section id="education" aria-labelledby="education-title" class="-mx-6 px-6 py-8">
+    <section id="education" aria-labelledby="education-title" class="py-8">
       <h2 id="education-title">{content.education}</h2>
       <ol class="timeline timeline-vertical timeline-compact mx-auto max-w-[68rem]">
         <li>
@@ -96,7 +96,7 @@ const content = cv[lang as keyof typeof cv];
 
               <table class="table">
                 <caption>{content.courses}</caption>
-                <thead class="max-[519px]:sr-only">
+                <thead class="max-md:sr-only">
                   <tr>
                     <th scope="col">{content.courseName}</th>
                     <th scope="col">{content.maximum}</th>
@@ -181,7 +181,7 @@ const content = cv[lang as keyof typeof cv];
 
   #skills ul {
     container-type: inline-size;
-    gap: clamp(1.125rem, 2.4vw, 1.75rem) clamp(0.875rem, 2.25vw, 1.5rem);
+    gap: clamp(1.25rem, 2.8vw, 1.75rem) clamp(0.875rem, 2.25vw, 1.5rem);
     padding-block: 0.5rem;
   }
 
@@ -255,16 +255,12 @@ const content = cv[lang as keyof typeof cv];
   details[open] svg { transform: rotate(180deg); }
   details[open] .more, details:not([open]) .less { display: none; }
 
-  @media (max-width: 639px) {
-    #experiences .timeline, #education .timeline { --gap: 0.75rem; margin-left: -0.75rem; }
+  @media (width < 768px) {
+    #experiences .timeline, #education .timeline { --gap: 0.5rem; }
     #education .timeline-middle { width: 1.875rem; height: 1.875rem; }
     .timeline-middle svg { width: 1rem; }
-    .card-body { padding: 1rem; font-size: 0.9375rem; }
+    .card-body { padding: 0.75rem; font-size: 0.9375rem; }
     .card-title { font-size: 1.125rem; }
-    .table :is(th, td) { padding-inline: 0.25rem; }
-  }
-
-  @media (max-width: 519px) {
     .table tbody tr {
       display: grid;
       grid-template-columns: 1fr 1.15fr;

@@ -8,7 +8,7 @@ const by = translationsFunction('footer.by', lang);
 const email = translationsFunction('footer.email', lang);
 ---
   
-<div class="grid grid-cols-1 items-center lg:grid-cols-3 my-4">
+<div class="my-2 grid grid-cols-1 items-center sm:my-4 lg:grid-cols-[1fr_min(60%,28rem)_1fr]">
 
   <div class="py-2 justify-self-center lg:justify-self-start">
 
@@ -26,12 +26,12 @@ const email = translationsFunction('footer.email', lang);
 
   </div>
 
-  <div class="text-center py-2">
+  <div class="text-center text-balance py-2">
     <!-- Executed during the build time. -->
     Copyright © {new Date().getFullYear()} <br> 
-    {crafted} <span id="heart-wrapper" class="mx-2 inline-block">♥️</span> {by} Giulio Nisi. 
+    {crafted} <span id="heart-wrapper" class="mx-2 inline-block">♥️</span> <span class="whitespace-nowrap">{by} Giulio Nisi.</span>
     <br>
-    {used} <span id="techs"></span>.
+    {used} <span class="block whitespace-nowrap sm:inline"><span id="techs"></span>.</span>
   </div>
     
   <div class="justify-self-center lg:justify-self-end">

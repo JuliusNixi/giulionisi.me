@@ -11,13 +11,13 @@ const thingsILove = translationsFunction('nav.thingsILove', lang);
 const utils = translationsFunction('nav.utils', lang);
 ---
 
-<div transition:persist class="navbar my-2 max-[399px]:px-0" lang={lang}>
+<div transition:persist class="navbar my-2 max-sm:px-0" lang={lang}>
   
     <div class="navbar-start">
 
       <!-- Mobile -->
-      <div class="dropdown z-10 lg:hidden">
-        <div tabindex="0" role="button" aria-label="Menu" class="btn btn-ghost max-[399px]:w-10 max-[399px]:px-0 max-[359px]:w-8">
+      <div class="dropdown z-10">
+        <div tabindex="0" role="button" aria-label="Menu" class="btn btn-ghost w-10 px-0 max-[359px]:w-8">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             class="h-5 w-5"
@@ -33,7 +33,7 @@ const utils = translationsFunction('nav.utils', lang);
         </div>
         <ul
           tabindex="0"
-          class="menu menu-md bg-base-100 rounded-box dropdown-content z-20 text-base">
+          class="menu menu-md bg-base-100 rounded-box dropdown-content z-20 text-base shadow-lg">
           <Navbar lang={lang} />
           <li>
             <details>
@@ -54,14 +54,14 @@ const utils = translationsFunction('nav.utils', lang);
         </ul>
       </div>
 
-      <img onclick="astroNavigate('/' + window.LANG)" class="w-10 h-10 max-[359px]:size-8" id="header-logo" />
+      <img onclick="astroNavigate('/' + window.LANG)" class="size-10 max-[359px]:size-8" id="header-logo" alt="Giulio Nisi" />
 
-      <p onclick="astroNavigate('/' + window.LANG)" class="mx-2 text-nowrap text-lg italic font-bold max-[359px]:mx-1 max-[359px]:text-base">Giulio Nisi</p>
+      <p onclick="astroNavigate('/' + window.LANG)" class="mx-2 text-nowrap text-lg italic font-bold">Giulio Nisi</p>
       
     </div>
 
     <!-- Desktop -->
-    <div class="navbar-center hidden lg:flex z-10">
+    <div class="navbar-center z-10">
       <ul class="menu menu-horizontal text-base bg-base-100">
         <Navbar lang={lang} />
         <li>
@@ -92,3 +92,27 @@ const utils = translationsFunction('nav.utils', lang);
     </div>
 
   </div>
+
+<style>
+  /* Match the menu to the available space at the current text size. */
+  .navbar {
+    container-type: inline-size;
+    z-index: 10;
+  }
+
+  .dropdown-content {
+    width: max-content;
+    max-width: 100cqi;
+  }
+
+  @container (width < 21rem) {
+    .navbar-start p { display: none; }
+  }
+
+  .navbar-center { display: none; }
+
+  @container (width >= 56rem) {
+    .dropdown { display: none; }
+    .navbar-center { display: flex; }
+  }
+</style>
