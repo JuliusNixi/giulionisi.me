@@ -1,7 +1,7 @@
 ---
-import { translationsFunction, defaultLang } from '../../i18n/general-ui';
-// Lang is extracted from the URL, if not provided, it defaults to the defaultLang.
-const { lang = defaultLang } = Astro.params;
+import { translationsFunction } from '../../i18n/general-ui';
+interface Props { lang: string }
+const { lang } = Astro.props;
 const crafted = translationsFunction('footer.crafted', lang);
 const used = translationsFunction('footer.used', lang);
 const by = translationsFunction('footer.by', lang);

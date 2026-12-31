@@ -2,8 +2,8 @@
 
 interface Props {
 	title: string;
+	lang?: string;
 }
-const { title } = Astro.props;
 
 // Global styles, the pure CSS and the Tailwind CSS.
 import '../styles/global.css';
@@ -17,20 +17,20 @@ import Scripts from '../components/global/Scripts.astro';
 import { fade } from 'astro:transitions';
 
 import { defaultLang } from '../i18n/general-ui';
-const { lang = defaultLang } = Astro.params;
+const { title, lang = Astro.params.lang ?? defaultLang } = Astro.props;
 
 ---
 
 <!doctype html>
 <html lang={lang}>
     <head>
-        <Head />
+        <Head lang={lang} />
         <title>{title}</title>
     </head>
 
     <body class="no-select flex flex-col min-h-svh p-3 sm:p-6">
 
-      <Header />
+      <Header lang={lang} />
 
         <main transition:animate={fade({ duration: '0.5s' })} 
               class="flex-grow flex flex-col justify-center items-center"> 
@@ -39,7 +39,7 @@ const { lang = defaultLang } = Astro.params;
         </main> 
             
         <footer>
-          <Footer />
+          <Footer lang={lang} />
         </footer>
           
     </body>

@@ -4,9 +4,9 @@ import NavbarThingsLoved from "./NavbarThingsLoved.astro";
 import NavbarUtils from "./NavbarUtils.astro";
 import ThemeSwitcher from "./ThemeSwitcher.astro";
 
-import { translationsFunction, defaultLang } from '../../../i18n/general-ui';
-// Static Markdown posts have a language prefix but no lang parameter.
-const lang = Astro.params.lang ?? (Astro.url.pathname.startsWith('/it/') ? 'it' : defaultLang);
+import { translationsFunction } from '../../../i18n/general-ui';
+interface Props { lang: string }
+const { lang } = Astro.props;
 const thingsILove = translationsFunction('nav.thingsILove', lang);
 const utils = translationsFunction('nav.utils', lang);
 ---

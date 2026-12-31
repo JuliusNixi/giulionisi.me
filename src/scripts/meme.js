@@ -9,15 +9,14 @@ const images = import.meta.glob("../images/meme/*.{jpeg,jpg,png,webp}", {
 
 const memes = Object.entries(images).map(([path, { src, width, height }]) => {
   const name = path.split("/").pop().split(".")[0];
-  // A parità di superficie, le strisce orizzontali hanno più spazio per il testo.
-  const widthFactor = Math.sqrt(width / height);
-  return { name, src, widthFactor };
+  return { name, src, width, ratio: width / height };
 });
 
 bindRandomItem('change-meme', memes, (meme, lang) => {
   const image = document.getElementById('meme');
   const caption = captions[meme.name]?.[lang];
-  image.style.setProperty('--width-factor', meme.widthFactor);
+  image.style.setProperty('--original-width', `${meme.width}px`);
+  image.style.setProperty('--ratio', meme.ratio);
   image.alt = caption?.alt ?? 'Meme';
   image.src = meme.src;
   document.getElementById('meme-original').href = meme.src;

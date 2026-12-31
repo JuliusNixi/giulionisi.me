@@ -1,36 +1,43 @@
 ---
-// The blog post layout use the default one for the navbar and the footer.
 import Layout from './Layout.astro';
-
-import { translationsFunction, translations } from '../i18n/general-ui';
-
+import { translationsFunction } from '../i18n/general-ui';
 import 'katex/dist/katex.min.css';
 
-interface Frontmatter {
+export interface Frontmatter {
   title: string;
   date: string;
+  published?: boolean;
+  tags?: string | string[];
 }
-const { frontmatter } = Astro.props as { frontmatter: Frontmatter };
+interface Props {
+  frontmatter: Frontmatter;
+}
+const { frontmatter } = Astro.props;
 
-// Get the language from the URL path, not from the params.
-const path = Astro.url.pathname;
-const lang = path.startsWith('/it/') ? 'it' : 'en';
+// Static Markdown pages have no [lang] parameter.
+const lang = Astro.url.pathname.startsWith('/it/') ? 'it' : 'en';
+// Unpublished Markdown files still have a route. Point old links back to the blog.
+const blogUrl = `/${lang}/Blog/`;
 const blogtitle = translationsFunction('titles.blog', lang);
 const publishedon = translationsFunction('blog.publishedon', lang);
-export function getStaticPaths() {
-  return Object.keys(translations).map((lang) => ({
-    params: { lang },
-  }));
-}
 ---
 
-<Layout title={blogtitle + ' - ' + frontmatter.title}>
+{frontmatter.published === true ? (
+  <Layout lang={lang} title={blogtitle + ' - ' + frontmatter.title}>
     <article class="prose w-full hyphens-auto py-8">
-        <h1 class="hyphens-manual max-sm:tracking-tight">{frontmatter.title}</h1>
-        <h4>{publishedon}: {frontmatter.date}</h4>
+      <h1 class="hyphens-manual max-sm:tracking-tight">{frontmatter.title}</h1>
+      <h4>{publishedon}: {frontmatter.date}</h4>
       <slot />
     </article>
-</Layout>
-
-
-
+  </Layout>
+) : (
+  <html lang={lang}>
+    <head>
+      <meta charset="utf-8" />
+      <meta name="robots" content="noindex" />
+      <meta http-equiv="refresh" content={`0;url=${blogUrl}`} />
+      <title>{blogtitle}</title>
+    </head>
+    <body><a href={blogUrl}>{blogtitle}</a></body>
+  </html>
+)}

@@ -17,7 +17,7 @@ const title = translationsFunction('titles.meme', lang);
     <figure class="meme-frame flex flex-col items-center justify-center">
       <a id="meme-original" class="flex max-w-full items-center justify-center"
          target="_blank" rel="noopener noreferrer" title={translationsFunction('meme.open', lang)}>
-        <img id="meme" alt="" class="h-auto w-auto rounded-lg object-contain shadow-lg" />
+        <img id="meme" alt="" class="h-auto rounded-lg object-contain shadow-lg" />
       </a>
       <figcaption class="shrink-0 text-center" aria-live="polite">
         <p id="author"></p>
@@ -47,23 +47,36 @@ const title = translationsFunction('titles.meme', lang);
 <style>
   /* L'immagine e la didascalia condividono uno spazio stabile tra un clic e l'altro. */
   .meme-frame {
-    --image-limit: 28rem;
-    --image-height: min(100vw - 3rem, clamp(20rem, 70svh, var(--image-limit)));
+    --image-limit: 30rem;
+    --image-height: min(100vw - 1.5rem, clamp(21rem, 75svh, var(--image-limit)));
     min-height: calc(var(--image-height) + 4rem);
   }
 
   .meme-frame img {
-    max-width: min(100%, var(--image-limit) * var(--width-factor, 1));
-    max-height: var(--image-height);
+    /* Fino al 25% in più, rispettando l'altezza disponibile e il limite di superficie. */
+    width: min(
+      var(--original-width) * 1.25,
+      var(--image-height) * var(--ratio),
+      var(--image-limit) * sqrt(var(--ratio))
+    );
+    max-width: 100%;
   }
 
   figcaption:has(p:not(:empty)) {
     margin-top: 1rem;
   }
 
+  /* Le didascalie lunghe non devono spostare il pulsante sui telefoni. */
+  @media (width < 640px) {
+    figcaption:has(p:not(:empty)) {
+      margin-top: 0.5rem;
+      line-height: 1.25;
+    }
+  }
+
   @screen sm {
     .meme-frame {
-      min-height: calc(var(--image-height) + 2.5rem);
+      min-height: min(calc(var(--image-height) + 2.5rem), var(--image-limit));
     }
   }
 </style>
