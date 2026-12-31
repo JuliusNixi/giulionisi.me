@@ -3,6 +3,8 @@ import Navbar from "./Navbar.astro";
 import NavbarThingsLoved from "./NavbarThingsLoved.astro";
 import NavbarUtils from "./NavbarUtils.astro";
 import ThemeSwitcher from "./ThemeSwitcher.astro";
+import logoOnLight from '../../../../public/favicon-dark.png';
+import logoOnDark from '../../../../public/favicon-light.png';
 
 import { translationsFunction } from '../../../i18n/general-ui';
 interface Props { lang: string }
@@ -54,7 +56,8 @@ const utils = translationsFunction('nav.utils', lang);
         </ul>
       </div>
 
-      <img onclick="astroNavigate('/' + window.LANG)" class="size-10 max-[359px]:size-8" id="header-logo" alt="Giulio Nisi" />
+      <img onclick="astroNavigate('/' + window.LANG)" class="size-10 max-[359px]:size-8" id="header-logo"
+           data-for-light={logoOnLight.src} data-for-dark={logoOnDark.src} alt="Giulio Nisi" />
 
       <p onclick="astroNavigate('/' + window.LANG)" class="mx-2 text-nowrap text-lg italic font-bold">Giulio Nisi</p>
       

@@ -1,22 +1,29 @@
 ---
 // Needed for the transitions.
 import { ClientRouter } from "astro:transitions";
+import { getImage } from 'astro:assets';
 import themeScript from '../../scripts/global/theme.js?raw';
-import faviconLight from '../../../public/favicon-light.png';
 import faviconDark from '../../../public/favicon-dark.png';
 
 import { translationsFunction } from '../../i18n/general-ui';
 interface Props { lang: string }
 const { lang } = Astro.props;
 const metadescription = translationsFunction('meta.description', lang);
+
+// The browser's tab background is independent of the site's theme.
+const favicon = await getImage({
+  src: faviconDark,
+  width: 64,
+  format: 'png',
+  background: '#ffffff',
+});
 ---
 
 <meta charset="utf-8" />
 <meta name="description" content={metadescription} />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="generator" content={Astro.generator} />
-<link id="favicon" rel="icon" type="image/png"
-      data-for-light={faviconDark.src} data-for-dark={faviconLight.src} />
+<link id="favicon" rel="icon" type="image/png" sizes="64x64" href={favicon.src} />
 <!-- Apply the preference before the first paint, even if the stylesheets are slow. -->
 <script is:inline set:html={themeScript}></script>
 <!-- Font Awesome Icons. -->

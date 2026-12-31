@@ -18,10 +18,8 @@
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.themeMode = mode;
 
-    const favicon = document.getElementById('favicon');
-    const icon = theme === 'dark' ? favicon.dataset.forDark : favicon.dataset.forLight;
-    favicon.setAttribute('href', icon);
-    document.getElementById('header-logo')?.setAttribute('src', icon);
+    const logo = document.getElementById('header-logo');
+    if (logo) logo.src = theme === 'dark' ? logo.dataset.forDark : logo.dataset.forLight;
 
     const radio = document.querySelector('#theme-switcher input[value="' + mode + '"]');
     if (radio) radio.checked = true;
